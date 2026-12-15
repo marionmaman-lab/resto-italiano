@@ -1,0 +1,6 @@
+<%= simple_form_for [@restaurant, @line] do |f| %>
+  <%= f.association :dish %>
+  <%= f.input :price %>
+  <%= f.input :note %>
+  <%= f.submit "Enregistrer", class: "btn btn-primary" %>
+<% end %>

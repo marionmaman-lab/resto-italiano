@@ -9,7 +9,7 @@ class LinesController < ApplicationController
     @line = Line.new(line_params)
     @line.restaurant = @restaurant
     if @line.save
-      redirect_to restaurant_path(@restaurant)
+      redirect_to restaurant_path(@restaurant), notice: "Plat ajouté à la carte"
     else
       render :new, status: :unprocessable_entity
     end
@@ -24,7 +24,7 @@ class LinesController < ApplicationController
     @line = Line.find(params[:id])
     @restaurant = @line.restaurant
     if @line.update(line_params)
-      redirect_to restaurant_path(@restaurant)
+      redirect_to restaurant_path(@restaurant), notice: "Ligne modifiée"
     else
       render :edit, status: :unprocessable_entity
     end
@@ -33,7 +33,7 @@ class LinesController < ApplicationController
   def destroy
     @line = Line.find(params[:id])
     @line.destroy
-    redirect_to restaurant_path(@line.restaurant), status: :see_other
+    redirect_to restaurant_path(@line.restaurant), notice: "Plat retiré de la carte", status: :see_other
   end
 
   private

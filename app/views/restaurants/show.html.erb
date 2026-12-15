@@ -1,0 +1,32 @@
+<%= render "shared/page_header", title: @restaurant.name %>
+
+<div class="container">
+  <div class="d-flex justify-content-between mb-3">
+    <%= link_to "Retour", restaurants_path, class: "btn btn-outline-secondary" %>
+    <%= link_to "Ajouter un plat", new_restaurant_line_path(@restaurant), class: "btn btn-primary" %>
+  </div>
+
+  <% @restaurant.lines.group_by { |line| line.dish.category }.each do |category, lines| %>
+  <div class="card mb-3">
+    <div class="card-header"><%= category.capitalize %></div>
+    <ul class="list-group list-group-flush">
+      <% lines.each do |line| %>
+        <li class="list-group-item d-flex justify-content-between align-items-start">
+          <div>
+            <strong><%= line.dish.name %></strong>
+            <div class="small text-muted"><%= line.dish.description %></div>
+            <% if line.note.present? %>
+              <div class="small"><%= line.note %></div>
+            <% end %>
+            <div class="small">
+              <%= link_to "Modifier", edit_restaurant_line_path(@restaurant, line) %>
+              <%= link_to "Retirer", line_path(line), data: { turbo_method: :delete, turbo_confirm: "Retirer ce plat de la carte ?" } %>
+            </div>
+          </div>
+          <span class="badge bg-light text-dark"><%= line.price %> euros</span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+    <% end %>
+</div>
