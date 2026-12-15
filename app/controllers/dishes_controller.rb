@@ -18,8 +18,6 @@ class DishesController < ApplicationController
 
   def destroy
     @dish = Dish.find(params[:id])
-    @dish.destroy
-    redirect_to dishes_path, status: :see_other
     if @dish.destroy
       redirect_to dishes_path, notice: "Plat supprimé", status: :see_other
     else
