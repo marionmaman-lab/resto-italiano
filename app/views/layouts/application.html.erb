@@ -24,6 +24,9 @@
   </head>
 
   <body>
+    <% if notice %>
+      <div class="alert alert-success m-3"><%= notice %></div>
+    <% end %>
     <%= yield %>
   </body>
 </html>
