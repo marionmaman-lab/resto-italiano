@@ -1,0 +1,13 @@
+<%= render "shared/page_header", title: "Nouveau restaurant" %>
+
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <%= simple_form_for @restaurant do |f| %>
+        <%= f.input :name %>
+        <%= f.input :city %>
+        <%= f.submit "Enregistrer", class: "btn btn-primary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

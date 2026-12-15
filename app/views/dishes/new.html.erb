@@ -1,0 +1,6 @@
+<%= simple_form_for @dish do |f| %>
+  <%= f.input :name %>
+  <%= f.input :category, collection: Dish::CATEGORY %>
+  <%= f.input :description %>
+  <%= f.submit "Enregistrer", class: "btn btn-primary" %>
+<% end %>

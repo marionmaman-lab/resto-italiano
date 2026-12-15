@@ -1,1 +1,24 @@
-<h1> restaurants </h1>
+<%= render "shared/page_header", title: "NOS RESTAURANTS", subtitle: "dans le monde" %>
+
+<div class="container">
+  <div class="d-flex justify-content-end mb-3">
+    <%= link_to "Ajouter un restaurant", new_restaurant_path, class: "btn btn-primary" %>
+    <%= link_to "Ajouter un plat", new_dish_path, class: "btn btn-primary" %>
+  </div>
+
+  <div class="row g-3">
+    <% @restaurants.each do |restaurant| %>
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h2 class="h5 card-title"><%= restaurant.name %></h2>
+            <p class="card-text text-muted"><%= restaurant.city %> - <%= restaurant.dishes.count %> plats</p>
+          </div>
+          <div class="card-footer bg-transparent">
+            <%= link_to "Voir", restaurant_path(restaurant), class: "btn btn-sm btn-outline-primary" %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

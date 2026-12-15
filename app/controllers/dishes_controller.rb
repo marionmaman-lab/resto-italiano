@@ -10,7 +10,7 @@ class DishesController < ApplicationController
   def create
     @dish = Dish.new(dish_params)
     if @dish.save
-      redirect_to dishes_path
+      redirect_to dishes_path, notice: "Plat créé"
     else
       render :new, status: :unprocessable_entity
     end
